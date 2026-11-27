@@ -47,6 +47,7 @@
     .lead-form input[type=text], .lead-form input[type=email], .lead-form input[type=tel] {
       width:100%; box-sizing:border-box; padding: 12px 14px; border: 1px solid #cfd6d4; border-radius: 10px;
       font: inherit; font-size: 1rem; margin-bottom: 14px; background:#fff; color: var(--ink); }
+    .lead-form .field-hint { font-size: .84rem; color: var(--ink-soft); margin: -6px 0 14px; line-height: 1.45; }
     .lead-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .lead-form .consent { display:flex; gap:10px; align-items:flex-start; font-size:.85rem; color: var(--ink-soft); margin: 4px 0 18px; font-weight: 400; }
     .lead-form .consent input { margin-top: 3px; }
@@ -101,6 +102,7 @@
           <li>12 kompakte Videos, insgesamt ca. 1 Stunde</li>
           <li>Sofort umsetzbar, Schritt für Schritt</li>
           <li>Zugang direkt per E-Mail</li>
+          <li>Auf Wunsch: 10-Minuten-Gespräch zum Start</li>
         </ul>
       </div>
 
@@ -114,7 +116,8 @@
         <label for="tf-email">E-Mail-Adresse *</label>
         <input id="tf-email" name="email" type="email" autocomplete="email" required>
         <label for="tf-telefon">Handynummer *</label>
-        <input id="tf-telefon" name="telefon" type="tel" autocomplete="tel" placeholder="z. B. 0151 …" required>
+        <input id="tf-telefon" name="telefon" type="tel" autocomplete="tel" placeholder="z. B. 0151 …" aria-describedby="tf-telefon-hint" required>
+        <p class="field-hint" id="tf-telefon-hint">Wofür? Zum Training gehört auf Wunsch ein kurzes 10-Minuten-Gespräch mit mir: Wir klären, womit du am besten startest.</p>
         <label for="tf-firma">Unternehmen (optional)</label>
         <input id="tf-firma" name="firma" type="text" autocomplete="organization">
         <div class="hp" aria-hidden="true"><label for="tf-website">Website</label><input id="tf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -168,7 +171,7 @@
       <ol class="steps">
         <li><h3>Eintragen</h3><p>Du füllst das Formular oben aus. Das dauert keine Minute.</p></li>
         <li><h3>E-Mail öffnen</h3><p>Du bekommst deine Zugangsdaten zum Mitgliederbereich direkt per E-Mail. Schau im Zweifel auch in den Spam-Ordner.</p></li>
-        <li><h3>Loslegen</h3><p>Du schaust die Videos, wann und wo es dir passt – am Stück oder in kleinen Einheiten.</p></li>
+        <li><h3>Loslegen</h3><p>Du schaust die Videos, wann und wo es dir passt. Wenn du magst, klären wir in einem kurzen 10-Minuten-Gespräch am Telefon, womit du am besten startest.</p></li>
       </ol>
       <p class="center" style="margin-top:2.2rem"><a class="btn btn-big" href="#trainingForm">Jetzt für 0&nbsp;€ sichern</a></p>
     </div>

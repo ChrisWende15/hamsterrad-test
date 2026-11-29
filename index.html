@@ -1006,6 +1006,7 @@ function showScreen(id){
 
 /* ---------- Quiz starten ---------- */
 function startQuiz(){
+  gcEvent('quiz-gestartet');
   track('StartTest');
   currentQ = 0;
   answers.fill(null);
@@ -1130,6 +1131,7 @@ function evaluateScore(score){
 
 /* ---------- Quiz abschließen -> Ergebnis ---------- */
 function finishQuiz(){
+  gcEvent('quiz-abgeschlossen');
   const score = answers.reduce(function(sum,v){ return sum + (v || 0); }, 0);
   const result = evaluateScore(score);
 
@@ -1317,6 +1319,16 @@ function goToThanks(){
 })();
 </script>
 
-<script data-goatcounter="https://wende-test.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function gcEvent(name) {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: 'event/' + name, event: true });
+  }
+}
+document.querySelectorAll('a[href*="highperformer-handbuch"]').forEach(function(a){
+  a.addEventListener('click', function(){ gcEvent('buch-klick'); });
+});
+</script>
+<script data-goatcounter=="https://wende-test.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

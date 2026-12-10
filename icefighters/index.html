@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Für die Partner der IceFighters Leipzig | Chris Wende</title>
-  <meta name="description" content="Für alle Partner der KSW IceFighters Leipzig: Klarheits-Check, Praxisbeispiel, kostenfreie Praxis-Impulse und deine kostenfreie Zeitfresser-Analyse.">
+  <meta name="description" content="Für alle Partner der KSW IceFighters Leipzig: Klarheits-Check, Praxisbeispiel, Gratis-Videotraining und deine kostenfreie Zeitfresser-Analyse.">
   <!-- Exklusiv für Sponsoren, nicht in Suchmaschinen -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="assets/img/logo-chris-wende.png">
@@ -74,7 +74,7 @@
       <a href="#klarheit">Klarheits-Check</a>
       <a href="#praxis">Praxis</a>
       <a href="#test">Hamsterrad-Test</a>
-      <a href="#training">Praxis-Impulse</a>
+      <a href="#training">Gratis-Videotraining</a>
       <a class="btn btn-small" href="#termin">Termin buchen</a>
     </nav>
   </div>
@@ -94,7 +94,7 @@
         </p>
         <div class="hero-ctas">
           <a class="btn btn-big" href="#termin">Kostenfreie Zeitfresser-Analyse buchen</a>
-          <a class="btn btn-big btn-ghost" href="#training">Praxis-Impulse kostenfrei sichern</a>
+          <a class="btn btn-big btn-ghost" href="#training">Gratis-Videotraining sichern</a>
         </div>
         <p class="hero-trust">500+ Unternehmer, Selbstständige und Teams seit 2018 beraten</p>
       </div>
@@ -242,12 +242,12 @@
     </div>
   </section>
 
-  <!-- ===== PRAXIS-IMPULSE (Anmeldung → n8n → Memberspot) ===== -->
+  <!-- ===== GRATIS-VIDEOTRAINING (Anmeldung → n8n → Memberspot) ===== -->
   <section class="section" id="training">
     <div class="container training-box">
       <div>
         <span class="eyebrow" style="color:var(--accent, #e07a5f)">Geschenk für IceFighters-Partner</span>
-        <h2>Kostenfrei: die Praxis-Impulse „Mehr Zeit &amp; Umsatz als Unternehmer“</h2>
+        <h2>Gratis-Videotraining: „Mehr Zeit &amp; Umsatz als Unternehmer“</h2>
         <p class="lead">12 kurze Video-Impulse (ca. 1 Stunde) mit Vorlagen für Zielbild und Wochenplanung – für Unternehmer, die raus aus dem Hamsterrad wollen.</p>
         <ul class="training-list">
           <li>Dein Zielbild als Unternehmer – und die EINE Sache, die zählt</li>
@@ -269,8 +269,8 @@
         <input id="tf-firma" name="firma" type="text" autocomplete="organization">
         <div class="hp" aria-hidden="true"><label for="tf-website">Website</label><input id="tf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="consent"><input id="tf-einwilligung" name="einwilligung" type="checkbox" required>
-          <span>Ich möchte die Praxis-Impulse erhalten und bin einverstanden, dass die Wende High Performance Consulting GmbH meine Daten dafür speichert und mich per E-Mail oder Telefon dazu kontaktiert. Widerruf jederzeit möglich. Mehr in der <a href="https://www.chris-wende.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
-        <button class="btn btn-big" type="submit" id="tf-submit">Praxis-Impulse kostenfrei sichern</button>
+          <span>Ich möchte das Gratis-Videotraining erhalten und bin einverstanden, dass die Wende High Performance Consulting GmbH meine Daten dafür speichert und mich per E-Mail oder Telefon dazu kontaktiert. Widerruf jederzeit möglich. Mehr in der <a href="https://www.chris-wende.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
+        <button class="btn btn-big" type="submit" id="tf-submit">Gratis-Videotraining sichern</button>
         <p class="form-msg" id="tf-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -338,7 +338,7 @@
     s.async = true;
     document.body.appendChild(s);
   });
-  /* Praxis-Impulse: Anmeldung an n8n (schaltet Memberspot frei, Lead per WhatsApp) */
+  /* Gratis-Videotraining: Anmeldung an n8n (schaltet Memberspot frei, Lead per WhatsApp) */
   var form = document.getElementById('trainingForm');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -365,7 +365,7 @@
     }).catch(function () {
       msg.className = 'form-msg err';
       msg.textContent = 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib an info@chris-wende.com.';
-      btn.disabled = false; btn.textContent = 'Praxis-Impulse kostenfrei sichern';
+      btn.disabled = false; btn.textContent = 'Gratis-Videotraining sichern';
     });
   });
 })();

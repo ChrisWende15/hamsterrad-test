@@ -1179,6 +1179,16 @@ leadForm.addEventListener('submit', function(e){
   const submitBtn = leadForm.querySelector('button[type="submit"]');
   if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Wird gesendet …'; }
 
+  /* Zusätzlich: WhatsApp-Benachrichtigung an Chris (n8n-Workflow
+     „Hamsterrad-Test Lead → WhatsApp an Chris“). Läuft unabhängig
+     von Zapier; ein Fehler hier blockiert nichts. */
+  try {
+    fetch("https://chris-wende.app.n8n.cloud/webhook/hamsterrad-lead", {
+      method: "POST", mode: "no-cors", keepalive: true,
+      body: JSON.stringify(payload)
+    }).catch(function(){});
+  } catch(e) {}
+
   fetch(ZAPIER_WEBHOOK_URL, {
     method: "POST",
     mode: "no-cors",

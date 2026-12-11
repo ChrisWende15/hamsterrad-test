@@ -283,6 +283,11 @@ strong{color:var(--ink);font-weight:700}
 .result-tier{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border-radius:99px;margin-bottom:24px}
 .result-meter{height:10px;background:var(--gray-bg);border-radius:99px;overflow:hidden;max-width:420px;margin:0 auto 34px}
 .result-meter span{display:block;height:100%;border-radius:99px;width:0;transition:width 1s ease .2s}
+.focus-box{background:var(--gray-bg);border-radius:14px;padding:20px 22px;max-width:520px;margin:0 auto 30px;text-align:left}
+.focus-box h3{font-size:1.05rem;margin-bottom:10px}
+.focus-box ol{margin:0 0 10px 20px;padding:0}
+.focus-box li{font-weight:700;margin-bottom:4px}
+.focus-box p{font-size:.9rem;color:var(--ink-soft);margin:0}
 .result h2{margin-bottom:14px}
 .result .analysis{max-width:560px;margin:0 auto 34px;font-size:1.1rem}
 .bridge{
@@ -668,6 +673,12 @@ button.linklike{background:none;border:0;font:inherit;cursor:pointer;padding:0}
     <h2 id="resultHeadline">…</h2>
     <p class="analysis" id="resultText">…</p>
 
+    <div class="focus-box" id="focusBox">
+      <h3>Deine zwei wichtigsten Ansatzpunkte laut Test:</h3>
+      <ol id="focusList"></ol>
+      <p>Die konkreten Schritte dazu, die du direkt diese Woche umsetzen kannst, bekommst du mit deiner Auswertung per E-Mail.</p>
+    </div>
+
     <p class="bridge">
       Du brauchst kein weiteres To-do.<br>
       <span class="accent">Du brauchst ein System.</span>
@@ -831,7 +842,7 @@ button.linklike{background:none;border:0;font:inherit;cursor:pointer;padding:0}
    ============================================================ */
 const PIXEL_ID     = "857341902773367";  /* Meta-Pixel „2.0 - Christoph Wende Pixel“ */
 const BOOKING_URL  = "https://api.leadconnectorhq.com/widget/bookings/wende-erstgespraech-30"; /* Terminkalender skalieren.ai (Erstgespräch 30 Min) – leer = kein Button */
-const FORM_VERSION = "hr-test-v2-2026-11";
+const FORM_VERSION = "hr-test-v3-2026-12";
 
 /* ============================================================
    TRACKING: Kampagnen-Parameter merken + Meta-Pixel mit Einwilligung
@@ -916,6 +927,37 @@ const QUESTIONS = [
 /* ---------- Zustand ---------- */
 let currentQ = 0;
 const answers = new Array(QUESTIONS.length).fill(null);
+
+/* ---------- Tipp-Bibliothek: ein Tipp je Frage (gleiche Reihenfolge wie QUESTIONS) ----------
+   Die zwei Fragen mit der höchsten Antwort bestimmen die zwei Tipps in der Ergebnis-Mail.
+   Freigegeben von Chris am 11.12.2026 (Hamsterrad-Lokal_07_Personalisierte-Tipps.md). */
+const TIPS = [
+  {t:"Feste Feierabendzeit", x:"Leg für diese Woche eine Uhrzeit fest, zu der du aufhörst, und trag sie als Termin ein. Was bis dahin nicht fertig ist, kommt auf die Liste für morgen. Am Freitag schaust du, was wirklich liegen geblieben ist. Meist weniger als befürchtet."},
+  {t:"Der Abend-Abschluss", x:"Nimm dir vor Feierabend fünf Minuten: Schreib alle offenen Punkte auf und markier, was morgen als Erstes dran ist. Der Kopf kann loslassen, weil nichts verloren geht. Und ab 20 Uhr bleiben die Mails zu."},
+  {t:"Wissen aus deinem Kopf holen", x:"Schreib auf, welche drei Dinge im Betrieb nur du weißt oder kannst. Nimm eines davon und halte es diese Woche fest – als kurze Anleitung oder als Sprachnachricht. Das ist der erste Baustein, damit es auch ohne dich läuft."},
+  {t:"Der Termin-Check", x:"Geh deine Termine der nächsten zwei Wochen durch und frag bei jedem: Muss ich da wirklich dabei sein? Streich oder übergib mindestens zwei. In die frei gewordene Zeit trägst du einen Block für die Arbeit am Betrieb ein, nicht im Betrieb."},
+  {t:"Auslöser finden", x:"Notier eine Woche lang jeden Moment, in dem der Druck steigt, und was ihn ausgelöst hat. Am Freitag zählst du nach. Meist sind es zwei, drei Auslöser, die immer wiederkommen. Einen davon gehst du nächste Woche gezielt an."},
+  {t:"Familienzeit als fester Termin", x:"Trag zwei feste Zeiten pro Woche für deine Familie in den Kalender ein, genau wie einen Kundentermin, und sag sie zu Hause an. Du verschiebst sie nur, wenn du auch einen Kundentermin verschieben würdest."},
+  {t:"Die erste Stunde gehört dir", x:"Die erste Stunde deines Arbeitstags ist ab morgen für das eine wichtige Thema reserviert. Kein Postfach, kein Telefon. Leg am Vorabend fest, woran du arbeitest. Reagieren kannst du danach immer noch."},
+  {t:"Einen Ablauf aufschreiben", x:"Nimm den Ablauf, bei dem am häufigsten nachgefragt wird oder etwas schiefgeht. Schreib ihn mit dem Mitarbeiter, der ihn macht, in höchstens sieben Schritten auf. Leg ihn dort ab, wo er gebraucht wird. Ein Ablauf pro Woche reicht."},
+  {t:"25 Minuten für den Anfang", x:"Such dir die eine Sache aus, die seit Wochen liegt. Blocke morgen 25 Minuten, nur für den ersten Schritt, nicht für alles. Meist ist der Anfang die eigentliche Hürde. Der Rest geht danach leichter."},
+  {t:"Deine freie Woche beschreiben", x:"Schreib auf, wie eine normale Woche aussehen soll, in der du dich frei fühlst: Arbeitstage, Stunden, was du nicht mehr selbst machst. Leg sie neben deine aktuelle Woche. Die größte Lücke ist dein Ziel für das nächste Quartal."},
+  {t:"Entscheidungen freigeben", x:"Notier diese Woche, mit welchen Fragen dein Team zu dir kommt. Leg für die drei häufigsten fest, bis zu welcher Grenze das Team selbst entscheiden darf – zum Beispiel bis zu einem Betrag – und sag es ihnen. Jede freigegebene Entscheidung kommt nie wieder auf deinen Tisch."},
+  {t:"Eine Priorität pro Woche", x:"Leg jeden Montag eine Sache fest, die bis Freitag erledigt sein muss, damit die Woche ein Erfolg war. Schreib sie sichtbar auf. Am Freitag prüfst du, ob sie erledigt ist. Alles andere ist zweitrangig."}
+];
+/* Gleichstand: größerer Hebel zuerst (Fragenummern 1-basiert) */
+const TIP_PRIORITY = [11,3,8,7,12,4,1,9,10,6,2,5];
+
+/* Liefert die Indizes (0-basiert) der zwei Fragen mit der höchsten Antwort */
+function topTwoQuestions(){
+  const idx = QUESTIONS.map(function(_, i){ return i; });
+  idx.sort(function(a, b){
+    const d = (answers[b] || 0) - (answers[a] || 0);
+    if(d !== 0) return d;
+    return TIP_PRIORITY.indexOf(a + 1) - TIP_PRIORITY.indexOf(b + 1);
+  });
+  return idx.slice(0, 2);
+}
 
 /* ---------- Screen-Wechsel ---------- */
 function showScreen(id){
@@ -1067,6 +1109,17 @@ function finishQuiz(){
   /* Ergebnis-Balken füllen (Score von max. 60) */
   const meter = document.getElementById('resultMeter');
   meter.style.background = result.color;
+  /* Zwei Ansatzpunkte (Tipp-Titel) auf der Ergebnisseite zeigen */
+  const top2 = topTwoQuestions();
+  window.__quizTop2 = top2;
+  const fl = document.getElementById('focusList');
+  fl.innerHTML = '';
+  top2.forEach(function(i){
+    const li = document.createElement('li');
+    li.textContent = TIPS[i].t;
+    fl.appendChild(li);
+  });
+
   showScreen('screen-result');
   setTimeout(function(){ meter.style.width = (score / 60 * 100) + '%'; }, 100);
 
@@ -1132,6 +1185,11 @@ leadForm.addEventListener('submit', function(e){
   else                 { tag = 'hamsterrad-tief';         }
 
   /* Daten für skalieren.ai (neue Felder ab Version 2 im Zap zuordnen!) */
+  function tipText(n){
+    const top2 = window.__quizTop2 || topTwoQuestions();
+    const t = TIPS[top2[n]];
+    return t ? t.t + ': ' + t.x : '';
+  }
   const icp = isIcp();
   const eventId = 'hr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
   const payload = {
@@ -1149,6 +1207,9 @@ leadForm.addEventListener('submit', function(e){
     consent_text_email: cEmail ? document.getElementById('tEmail').textContent.trim() : '',
     consent_text_rueckruf: cCall ? document.getElementById('tCall').textContent.trim() : '',
     consent_text_whatsapp: cWa ? document.getElementById('tWhatsapp').textContent.trim() : '',
+    hr_tipp_1: tipText(0),
+    hr_tipp_2: tipText(1),
+    hr_antworten: QUESTIONS.map(function(q, i){ return (i + 1) + '. ' + q + ' → ' + (answers[i] || '-'); }).join(' | '),
     form_version: FORM_VERSION,
     timestamp: new Date().toISOString(),
     page_url: window.location.href.split('?')[0],

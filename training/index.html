@@ -248,6 +248,20 @@
   document.getElementById('testLink').href = 'https://test.chris-wende.com/?' + utm.toString();
   document.getElementById('calendlyDirect').href = CALENDLY + '?' + utm.toString();
 
+  /* Handynummer prüfen: deutsche Mobilnummer (015/016/017, 11-12 Ziffern) oder Auslandsnummer mit +/00.
+     Gibt die Nummer als +49… zurück, sonst ''. Prüft nur das Format, nicht ob die Nummer existiert. */
+  function handynummer(v) {
+    if (/[^\d\s+()\/.\-]/.test(v)) return '';
+    var n = v.replace(/\(0\)/g, '').replace(/[^\d+]/g, '').replace(/^00/, '+');
+    if (n.lastIndexOf('+') > 0) return '';
+    if (/^491[567]/.test(n)) n = '+' + n;
+    n = n.replace(/^\+490/, '+49').replace(/^0/, '+49');
+    var ziffern = n.replace(/^\+49/, '').replace(/\D/g, '');
+    if (/(\d)\1{6,}/.test(ziffern)) return '';
+    if (n.indexOf('+49') === 0) return /^\+491[567]\d{8,9}$/.test(n) ? n : '';
+    return /^\+[1-9]\d{8,14}$/.test(n) ? n : '';
+  }
+
   /* Gratis-Videotraining: Anmeldung an n8n (schaltet Memberspot frei, Lead per WhatsApp) */
   var form = document.getElementById('trainingForm');
   form.addEventListener('submit', function (e) {
@@ -257,9 +271,15 @@
     ['vorname','nachname','email','telefon','firma','website'].forEach(function (k) { d[k] = form.elements[k].value.trim(); });
     d.einwilligung = form.elements.einwilligung.checked;
     msg.className = 'form-msg';
-    if (!d.vorname || !d.nachname || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) || d.telefon.replace(/\D/g,'').length < 7) {
-      msg.className = 'form-msg err'; msg.textContent = 'Bitte Vorname, Nachname, eine gültige E-Mail und deine Handynummer angeben.'; return;
+    if (!d.vorname || !d.nachname || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) {
+      msg.className = 'form-msg err'; msg.textContent = 'Bitte Vorname, Nachname und eine gültige E-Mail angeben.'; return;
     }
+    var mobil = handynummer(d.telefon);
+    if (!mobil) {
+      msg.className = 'form-msg err'; msg.textContent = 'Bitte prüf deine Handynummer. Sie beginnt mit 015, 016 oder 017 und hat 11 oder 12 Ziffern, z. B. 0151 23456789. Aus dem Ausland bitte mit Vorwahl, z. B. +43.';
+      form.elements.telefon.focus(); return;
+    }
+    d.telefon = mobil;
     if (!d.einwilligung) { msg.className = 'form-msg err'; msg.textContent = 'Bitte bestätige noch die Einwilligung.'; return; }
     d.quelle = utm.toString();
     btn.disabled = true; btn.textContent = 'Wird gesendet …';

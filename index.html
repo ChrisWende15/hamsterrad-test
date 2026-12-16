@@ -339,6 +339,7 @@ strong{color:var(--ink);font-weight:700}
 @media(max-width:760px){.book-text .btn{margin:0 auto}.book-text .assurance{text-align:center}}
 
 .icp-offer{margin:36px auto;max-width:760px}
+.form-fields .q-label{margin:6px 0 -8px;text-align:left}
 .icp-offer h3{font-size:1.4rem;margin-bottom:10px}
 .icp-offer .eyebrow,.icp-offer .fine{text-align:center}
 
@@ -414,7 +415,7 @@ button.linklike{background:none;border:0;font:inherit;cursor:pointer;padding:0}
         </ul>
         <div class="cta-narrow reveal">
           <button class="btn" onclick="startQuiz()">Jetzt kostenlosen Test starten →</button>
-          <p class="assurance">100 % kostenlos &amp; unverbindlich · keine Verkaufsmasche</p>
+          <p class="assurance">100 % kostenlos &amp; unverbindlich · keine Verkaufsmasche<br>Für dein Ergebnis brauchen wir am Ende Vorname und E-Mail.</p>
         </div>
       </div>
       <div class="hero-img">
@@ -654,13 +655,73 @@ button.linklike{background:none;border:0;font:inherit;cursor:pointer;padding:0}
 
     <p class="field-error" id="errQualify" style="text-align:center">Bitte beantworte die Fragen zu Mitarbeitern und Rolle.</p>
     <div class="cta-narrow">
-      <button class="btn" type="button" onclick="submitQualify()">Mein Ergebnis anzeigen →</button>
+      <button class="btn" type="button" onclick="submitQualify()">Weiter →</button>
     </div>
   </div>
 </div>
 
 <!-- ============================================================
-     SCREEN 3 – ERGEBNIS + E-MAIL-EINTRAG
+     SCREEN 2c – KONTAKTABFRAGE (vor dem Ergebnis)
+     Pflicht: Vorname + E-Mail. Handynummer und Haken sind freiwillig.
+     ============================================================ -->
+<div id="screen-contact" class="screen">
+  <div class="qualify wrap">
+    <p class="eyebrow">Letzter Schritt</p>
+    <h2>Dein Ergebnis ist fertig.</h2>
+    <p class="intro">Wohin dürfen wir deine ausführliche Auswertung schicken? Dein Ergebnis siehst du direkt nach dem Klick.</p>
+
+    <form id="leadForm" class="form-fields" novalidate>
+      <label class="q-label" for="leadName">Vorname *</label>
+      <input type="text" id="leadName" autocomplete="given-name" required>
+      <p class="field-error" id="errName">Bitte gib deinen Vornamen ein.</p>
+
+      <label class="q-label" for="leadEmail">E-Mail *</label>
+      <input type="email" id="leadEmail" autocomplete="email" required>
+      <p class="field-error" id="errEmail">Bitte gib eine gültige E-Mail-Adresse ein.</p>
+
+      <label class="q-label" for="leadPhone">Handynummer (freiwillig)</label>
+      <input type="tel" id="leadPhone" autocomplete="tel">
+      <p class="field-error" id="errPhone">Für Rückruf oder WhatsApp brauchen wir deine Handynummer.</p>
+
+      <label class="consent"><input type="checkbox" id="cCall">
+        <span id="tCall">Ja, Chris Wende darf mich unter der angegebenen Telefonnummer anrufen und mein Ergebnis und Fördermöglichkeiten kurz mit mir besprechen. Kostenlos, ca. 10 Minuten. Widerruf jederzeit formlos.</span></label>
+
+      <label class="consent"><input type="checkbox" id="cWhatsapp">
+        <span id="tWhatsapp">Ja, ich möchte Ergebnis-Tipps und Terminerinnerungen auch per WhatsApp an meine Nummer erhalten. Dafür wird meine Nummer an WhatsApp/Meta übermittelt (siehe Datenschutzerklärung). Abmeldung jederzeit mit „STOP“.</span></label>
+
+      <label class="consent"><input type="checkbox" id="cEmail">
+        <span id="tEmail">Ja, ich möchte nach meinem Ergebnis per E-Mail Impulse, Praxisbeispiele und Einladungen zu Gesprächen der Wende High Performance Consulting GmbH erhalten (ca. 1–2 Mails pro Woche). Abmeldung jederzeit per Link in jeder Mail.</span></label>
+
+      <button type="submit" class="btn">Mein Ergebnis anzeigen →</button>
+
+      <p class="form-note">Mit dem Absenden willigst du ein, dass die Wende High Performance Consulting GmbH deine Angaben und Testergebnisse verarbeitet, um dir deine Auswertung per E-Mail zu senden.
+        Dafür setzen wir auch Dienstleister in den USA ein (Zapier Inc., Skalieren.ai LLC, HighLevel Inc.).
+        Deine Einwilligung kannst du jederzeit per E-Mail an info@chris-wende.com widerrufen.
+        Mehr dazu in der <a href="https://www.chris-wende.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+    </form>
+    <p class="assurance">🔒 Alle Haken sind freiwillig – dein Ergebnis bekommst du so oder so.</p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Wende High Performance Consulting GmbH</strong><br>
+        Markgrafenstraße 2 · 04109 Leipzig<br>
+        <small>© <span class="year"></span> · Ausschließlich für Unternehmen und Selbstständige (§&nbsp;14&nbsp;BGB).</small>
+      </div>
+      <nav aria-label="Rechtliches">
+        <a href="https://www.chris-wende.com" target="_blank" rel="noopener">chris-wende.com</a>
+        <a href="https://www.chris-wende.com/impressum/" target="_blank" rel="noopener">Impressum</a>
+        <a href="https://www.chris-wende.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+        <a href="https://www.chris-wende.com/agb/" target="_blank" rel="noopener">AGB</a>
+        <button type="button" class="linklike" onclick="openCookieBanner()">Cookie-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     SCREEN 3 – ERGEBNIS + NÄCHSTER SCHRITT (nach der Kontaktabfrage)
      ============================================================ -->
 <div id="screen-result" class="screen">
   <div class="result wrap">
@@ -684,76 +745,7 @@ button.linklike{background:none;border:0;font:inherit;cursor:pointer;padding:0}
       <span class="accent">Du brauchst ein System.</span>
     </p>
 
-    <!-- E-Mail-Eintrag -->
-    <div class="cta-block">
-      <h3 style="font-size:1.4rem;margin-bottom:8px">Hol dir deine ausführliche Auswertung</h3>
-      <p style="margin-bottom:26px">Trag dich ein – du bekommst deine persönliche Auswertung
-        per E-Mail und direkt im Anschluss den ersten Schritt aus dem Hamsterrad.</p>
-
-      <form id="leadForm" class="form-fields" novalidate>
-        <input type="text"  id="leadName"  placeholder="Dein Vorname" autocomplete="given-name">
-        <p class="field-error" id="errName">Bitte gib deinen Vornamen ein.</p>
-
-        <input type="email" id="leadEmail" placeholder="Deine beste E-Mail-Adresse" autocomplete="email">
-        <p class="field-error" id="errEmail">Bitte gib eine gültige E-Mail-Adresse ein.</p>
-
-        <input type="tel" id="leadPhone" placeholder="Telefon (für die persönliche Besprechung)" autocomplete="tel">
-        <p class="field-error" id="errPhone">Für Rückruf oder WhatsApp brauchen wir deine Telefonnummer.</p>
-
-        <p class="form-note">Mit dem Absenden willigst du ein, dass die Wende High Performance Consulting GmbH deine Angaben und Testergebnisse verarbeitet, um dir deine Auswertung per E-Mail zu senden.
-          Dafür setzen wir auch Dienstleister in den USA ein (Zapier Inc., Skalieren.ai LLC, HighLevel Inc.).
-          Deine Einwilligung kannst du jederzeit per E-Mail an info@chris-wende.com widerrufen.
-          Mehr dazu in der <a href="https://www.chris-wende.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
-
-        <label class="consent"><input type="checkbox" id="cEmail">
-          <span id="tEmail">Ja, ich möchte nach meinem Ergebnis per E-Mail Impulse, Praxisbeispiele und Einladungen zu Gesprächen der Wende High Performance Consulting GmbH erhalten (ca. 1–2 Mails pro Woche). Abmeldung jederzeit per Link in jeder Mail.</span></label>
-
-        <label class="consent"><input type="checkbox" id="cCall">
-          <span id="tCall">Ja, Chris Wende darf mich unter der angegebenen Telefonnummer anrufen, um mein Ergebnis und Fördermöglichkeiten zu besprechen. Widerruf jederzeit formlos.</span></label>
-
-        <label class="consent"><input type="checkbox" id="cWhatsapp">
-          <span id="tWhatsapp">Ja, ich möchte Ergebnis-Tipps und Terminerinnerungen auch per WhatsApp an meine Nummer erhalten. Dafür wird meine Nummer an WhatsApp/Meta übermittelt (siehe Datenschutzerklärung). Abmeldung jederzeit mit „STOP“.</span></label>
-
-        <button type="submit" class="btn">Auswertung anfordern →</button>
-      </form>
-      <p class="assurance">🔒 Alle Haken sind freiwillig – deine Auswertung bekommst du so oder so.</p>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Wende High Performance Consulting GmbH</strong><br>
-        Markgrafenstraße 2 · 04109 Leipzig<br>
-        <small>© <span class="year"></span> · Ausschließlich für Unternehmen und Selbstständige (§&nbsp;14&nbsp;BGB).</small>
-      </div>
-      <nav aria-label="Rechtliches">
-        <a href="https://www.chris-wende.com" target="_blank" rel="noopener">chris-wende.com</a>
-        <a href="https://www.chris-wende.com/impressum/" target="_blank" rel="noopener">Impressum</a>
-        <a href="https://www.chris-wende.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
-        <a href="https://www.chris-wende.com/agb/" target="_blank" rel="noopener">AGB</a>
-        <button type="button" class="linklike" onclick="openCookieBanner()">Cookie-Einstellungen</button>
-      </nav>
-    </div>
-  </footer>
-</div>
-
-<!-- ============================================================
-     SCREEN 4 – THANK YOU
-     ============================================================ -->
-<div id="screen-thanks" class="screen">
-  <div class="thanks wrap">
-    <div class="check">✓</div>
-    <h1>Deine Auswertung ist unterwegs.<br>Und hier ist dein Weg nach draußen.</h1>
-    <p class="analysis">
-      In deinem Postfach liegt gleich deine persönliche Auswertung – sie zeigt dir
-      schwarz auf weiß, wo du gerade stehst und woran es hakt. Das ist der ehrliche
-      erste Blick, den die meisten Unternehmer nie wagen.<span id="bookIntro"><br><br>
-      Doch eine Standortbestimmung sagt dir <strong>wo</strong> du bist – nicht,
-      <strong>wie</strong> du da rauskommst. Genau diesen Weg musst du dir nicht
-      selbst zusammensuchen. Das <strong>High Performer Handbuch</strong> ist die
-      Abkürzung: der fertige, Schritt-für-Schritt erprobte Fahrplan aus dem Hamsterrad.</span>
-    </p>
+    <p class="analysis" id="mailNote">Deine ausführliche Auswertung ist unterwegs in dein Postfach. Schau bitte auch im Spam-Ordner nach.</p>
 
     <!-- ---------- NUR FÜR PASSENDE INHABER (10+ MA): ERSTGESPRÄCH ---------- -->
     <div class="icp-offer cta-block" id="icpOffer" style="display:none">
@@ -822,6 +814,7 @@ button.linklike{background:none;border:0;font:inherit;cursor:pointer;padding:0}
 </div>
 
 
+
 <!-- ============================================================
      COOKIE-BANNER (Meta-Pixel nur nach Einwilligung, § 25 TDDDG)
      ============================================================ -->
@@ -842,7 +835,7 @@ button.linklike{background:none;border:0;font:inherit;cursor:pointer;padding:0}
    ============================================================ */
 const PIXEL_ID     = "857341902773367";  /* Meta-Pixel „2.0 - Christoph Wende Pixel“ */
 const BOOKING_URL  = "https://api.leadconnectorhq.com/widget/bookings/wende-erstgespraech-30"; /* Terminkalender skalieren.ai (Erstgespräch 30 Min) – leer = kein Button */
-const FORM_VERSION = "hr-test-v3-2026-12";
+const FORM_VERSION = "hr-test-v4-2026-12";
 
 /* ============================================================
    TRACKING: Kampagnen-Parameter merken + Meta-Pixel mit Einwilligung
@@ -1091,7 +1084,7 @@ function evaluateScore(score){
   }
 }
 
-/* ---------- Quiz abschließen -> Ergebnis ---------- */
+/* ---------- Fragen fertig -> Ergebnis vorbereiten, Kontakt abfragen ---------- */
 function finishQuiz(){
   gcEvent('quiz-abgeschlossen');
   const score = answers.reduce(function(sum,v){ return sum + (v || 0); }, 0);
@@ -1120,8 +1113,8 @@ function finishQuiz(){
     fl.appendChild(li);
   });
 
-  showScreen('screen-result');
-  setTimeout(function(){ meter.style.width = (score / 60 * 100) + '%'; }, 100);
+  /* Ergebnis ist vorbereitet, wird aber erst nach der Kontaktabfrage gezeigt */
+  showScreen('screen-contact');
 
   /* Score für die E-Mail-Übergabe zwischenspeichern */
   window.__quizScore = score;
@@ -1151,7 +1144,13 @@ leadForm.addEventListener('submit', function(e){
   document.getElementById('errName').style.display  = name  ? 'none' : 'block';
   document.getElementById('errEmail').style.display = emailOk ? 'none' : 'block';
   document.getElementById('errPhone').style.display = phoneOk ? 'none' : 'block';
-  if(!name || !emailOk || !phoneOk) return;
+  if(!name || !emailOk || !phoneOk){
+    /* Auf dem Handy liegt der Button weit unter den Feldern: zum ersten fehlerhaften Feld springen */
+    const bad = document.getElementById(!name ? 'leadName' : (!emailOk ? 'leadEmail' : 'leadPhone'));
+    bad.focus({preventScroll: true});
+    bad.scrollIntoView({block: 'center'});
+    return;
+  }
 
   /* ----------------------------------------------------------
      ZAPIER-ANBINDUNG (aktiv)
@@ -1223,10 +1222,9 @@ leadForm.addEventListener('submit', function(e){
   track('Lead', {content_name: 'Hamsterrad-Test', tier: window.__quizTier}, eventId);
   if(icp) track('QualifiedLead', {tier: window.__quizTier});
 
-  /* Danke-Seite vorbereiten: passende Inhaber → Erstgespräch, alle anderen → Buch */
+  /* Nächsten Schritt unter dem Ergebnis vorbereiten: passende Inhaber → Erstgespräch, alle anderen → Buch */
   document.getElementById('icpOffer').style.display = icp ? 'block' : 'none';
   document.getElementById('bookOffer').style.display = icp ? 'none' : '';
-  document.getElementById('bookIntro').style.display = icp ? 'none' : '';
   document.getElementById('callNote').style.display = (icp && cCall) ? 'block' : 'none';
   if(icp && BOOKING_URL){
     /* Kampagnen-Herkunft (utm_*) an den Terminkalender weitergeben */
@@ -1253,20 +1251,21 @@ leadForm.addEventListener('submit', function(e){
   fetch(ZAPIER_WEBHOOK_URL, {
     method: "POST",
     mode: "no-cors",
+    keepalive: true,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
-  })
-  .then(function(){ goToThanks(); })
-  .catch(function(){
-    /* Selbst wenn der Browser einen Fehler meldet, kommen die Daten
-       bei Zapier i. d. R. an (no-cors). Daher trotzdem weiterleiten. */
-    goToThanks();
-  });
+  }).catch(function(){});
+
+  gcEvent('kontakt-hinterlassen');
+  showResult();
 });
 
-/* ---------- Weiterleitung zur Thank-You-Seite ---------- */
-function goToThanks(){
-  showScreen('screen-thanks');
+/* ---------- Ergebnis anzeigen (nach dem Absenden, ohne auf den Versand zu warten) ---------- */
+function showResult(){
+  showScreen('screen-result');
+  setTimeout(function(){
+    document.getElementById('resultMeter').style.width = ((window.__quizScore || 0) / 60 * 100) + '%';
+  }, 100);
 }
 
 /* ============================================================

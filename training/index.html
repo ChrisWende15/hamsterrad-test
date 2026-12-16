@@ -62,7 +62,10 @@
       .cards.three, .test-box, .hero.bf .hero-inner, .lead-form .row { grid-template-columns: 1fr; }
       .lead-form .row { gap: 0; }
     }
-  </style>
+    #trainingForm [hidden] { display: none !important; }
+  #tf-codebox { margin-top: 1rem; }
+  #tf-codebox .btn + .field-hint { margin-top: 1rem; }
+</style>
 </head>
 <body>
 
@@ -112,13 +115,20 @@
         <input id="tf-email" name="email" type="email" autocomplete="email" required>
         <label for="tf-telefon">Handynummer *</label>
         <input id="tf-telefon" name="telefon" type="tel" autocomplete="tel" placeholder="z. B. 0151 …" aria-describedby="tf-telefon-hint" required>
-        <p class="field-hint" id="tf-telefon-hint">Wofür? Auf Wunsch sprechen wir 10 Minuten miteinander: Wir klären, welcher Schritt in deinem Betrieb zuerst dran ist.</p>
+        <p class="field-hint" id="tf-telefon-hint">Du bekommst gleich einen Code per SMS, um deine Nummer zu bestätigen. Auf Wunsch sprechen wir 10 Minuten miteinander: Wir klären, welcher Schritt in deinem Betrieb zuerst dran ist.</p>
         <label for="tf-firma">Unternehmen (optional)</label>
         <input id="tf-firma" name="firma" type="text" autocomplete="organization">
         <div class="hp" aria-hidden="true"><label for="tf-website">Website</label><input id="tf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="consent"><input id="tf-einwilligung" name="einwilligung" type="checkbox" required>
           <span>Ich möchte das Gratis-Videotraining erhalten und bin einverstanden, dass die Wende High Performance Consulting GmbH meine Daten dafür speichert und mich per E-Mail oder Telefon dazu kontaktiert. Widerruf jederzeit möglich. Mehr in der <a href="https://www.chris-wende.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
         <button class="btn btn-big" type="submit" id="tf-submit">Gratis-Videotraining sichern</button>
+        <div id="tf-codebox" hidden>
+          <label for="tf-code">Code aus der SMS *</label>
+          <input id="tf-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 Ziffern" aria-describedby="tf-code-hint">
+          <p class="field-hint" id="tf-code-hint"></p>
+          <button class="btn btn-big" type="button" id="tf-code-ok">Code bestätigen</button>
+          <p class="field-hint"><a href="#" id="tf-code-neu">Neuen Code senden</a> · <a href="#" id="tf-code-zurueck">Nummer ändern</a></p>
+        </div>
         <p class="form-msg" id="tf-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -263,41 +273,82 @@
   }
 
   /* Gratis-Videotraining: Anmeldung an n8n (schaltet Memberspot frei, Lead per WhatsApp) */
-  var form = document.getElementById('trainingForm');
+  var N8N = 'https://chris-wende.app.n8n.cloud/webhook/';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('trainingForm'), msg = $('tf-msg'), btn = $('tf-submit'), box = $('tf-codebox'), okBtn = $('tf-code-ok');
+  var daten = null, laeuft = false, naechsterCode = 0;
+  var TEXT = {
+    nummer: 'An diese Nummer können wir keinen Code senden. Möglich sind Handynummern aus Deutschland, Österreich und der Schweiz.',
+    zu_oft: 'Zu viele Versuche. Bitte warte 10 Minuten und versuch es dann noch einmal.',
+    code_falsch: 'Der Code stimmt nicht. Bitte prüf die SMS und gib ihn noch einmal ein.',
+    code_abgelaufen: 'Der Code ist nicht mehr gültig. Bitte fordere einen neuen an.',
+    daten: 'Bitte prüf deine Angaben und den 6-stelligen Code.'
+  };
+  var TECHNIK = 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib an info@chris-wende.com.';
+  function melde(text, art) { msg.className = 'form-msg' + (art ? ' ' + art : ''); msg.textContent = text; }
+  function sende(pfad, d) {
+    return fetch(N8N + pfad, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function ansicht(code) { box.hidden = !code; btn.hidden = code; form.elements.telefon.readOnly = code; }
+
+  function codeSenden() {
+    if (laeuft) return;
+    laeuft = true; btn.disabled = true; btn.textContent = 'Code wird gesendet …'; melde('');
+    sende('training-code-senden', { telefon: daten.telefon, einwilligung: true, website: daten.website }).then(function (a) {
+      if (!a.ok) { melde(TEXT[a.grund] || TECHNIK, 'err'); return; }
+      naechsterCode = Date.now() + 30000;
+      $('tf-code-hint').textContent = 'Wir haben einen 6-stelligen Code an ' + daten.telefon + ' geschickt. Er gilt 10 Minuten.';
+      $('tf-code').value = ''; ansicht(true); $('tf-code').focus();
+    }).catch(function () { melde(TECHNIK, 'err'); }).then(function () {
+      laeuft = false; btn.disabled = false; btn.textContent = 'Gratis-Videotraining sichern';
+    });
+  }
+
+  function codePruefen() {
+    if (laeuft) return;
+    var code = $('tf-code').value.replace(/\D/g, '');
+    if (code.length !== 6) { melde('Bitte gib den 6-stelligen Code aus der SMS ein.', 'err'); return; }
+    laeuft = true; okBtn.disabled = true; okBtn.textContent = 'Wird geprüft …'; melde('');
+    daten.code = code;
+    sende('training-code-pruefen', daten).then(function (a) {
+      if (!a.ok) { melde(TEXT[a.grund] || TECHNIK, 'err'); return; }
+      gcEvent('training-angemeldet');
+      var name = daten.vorname;
+      form.reset(); ansicht(false);
+      btn.disabled = true; btn.textContent = 'Zugang gesichert ✓';
+      melde('Geschafft, ' + name + '! Deine Zugangsdaten sind unterwegs – schau in dein E-Mail-Postfach (ggf. auch in den Spam-Ordner).', 'ok');
+    }).catch(function () { melde(TECHNIK, 'err'); }).then(function () {
+      laeuft = false; okBtn.disabled = false; okBtn.textContent = 'Code bestätigen';
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var msg = document.getElementById('tf-msg'), btn = document.getElementById('tf-submit');
+    if (!box.hidden) { codePruefen(); return; }
+    if (btn.disabled) return;
     var d = {};
     ['vorname','nachname','email','telefon','firma','website'].forEach(function (k) { d[k] = form.elements[k].value.trim(); });
     d.einwilligung = form.elements.einwilligung.checked;
-    msg.className = 'form-msg';
-    if (!d.vorname || !d.nachname || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) {
-      msg.className = 'form-msg err'; msg.textContent = 'Bitte Vorname, Nachname und eine gültige E-Mail angeben.'; return;
-    }
+    if (!d.vorname || !d.nachname || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { melde('Bitte Vorname, Nachname und eine gültige E-Mail angeben.', 'err'); return; }
     var mobil = handynummer(d.telefon);
     if (!mobil) {
-      msg.className = 'form-msg err'; msg.textContent = 'Bitte prüf deine Handynummer. Sie beginnt mit 015, 016 oder 017 und hat 11 oder 12 Ziffern, z. B. 0151 23456789. Aus dem Ausland bitte mit Vorwahl, z. B. +43.';
+      melde('Bitte prüf deine Handynummer. Sie beginnt mit 015, 016 oder 017 und hat 11 oder 12 Ziffern, z. B. 0151 23456789. Aus Österreich oder der Schweiz bitte mit Vorwahl, z. B. +43.', 'err');
       form.elements.telefon.focus(); return;
     }
     d.telefon = mobil;
-    if (!d.einwilligung) { msg.className = 'form-msg err'; msg.textContent = 'Bitte bestätige noch die Einwilligung.'; return; }
+    if (!d.einwilligung) { melde('Bitte bestätige noch die Einwilligung.', 'err'); return; }
     d.quelle = utm.toString();
-    btn.disabled = true; btn.textContent = 'Wird gesendet …';
-    gcEvent('training-angemeldet');
-  fetch('https://chris-wende.app.n8n.cloud/webhook/icefighters-training', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d)
-    }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      form.reset();
-      msg.className = 'form-msg ok';
-      msg.textContent = 'Geschafft, ' + d.vorname + '! Deine Zugangsdaten sind unterwegs – schau in dein E-Mail-Postfach (ggf. auch in den Spam-Ordner).';
-      btn.textContent = 'Zugang gesichert ✓';
-    }).catch(function () {
-      msg.className = 'form-msg err';
-      msg.textContent = 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib an info@chris-wende.com.';
-      btn.disabled = false; btn.textContent = 'Gratis-Videotraining sichern';
-    });
+    daten = d; codeSenden();
   });
+  okBtn.addEventListener('click', codePruefen);
+  $('tf-code-neu').addEventListener('click', function (e) {
+    e.preventDefault();
+    var rest = Math.ceil((naechsterCode - Date.now()) / 1000);
+    if (rest > 0) { melde('Einen neuen Code kannst du in ' + rest + ' Sekunden anfordern.', 'err'); return; }
+    codeSenden();
+  });
+  $('tf-code-zurueck').addEventListener('click', function (e) { e.preventDefault(); melde(''); ansicht(false); form.elements.telefon.focus(); });
 })();
 </script>
 <script>

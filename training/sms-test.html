@@ -278,7 +278,7 @@
   var form = $('trainingForm'), msg = $('tf-msg'), btn = $('tf-submit'), box = $('tf-codebox'), okBtn = $('tf-code-ok');
   var daten = null, laeuft = false, naechsterCode = 0;
   var TEXT = {
-    nummer: 'An diese Nummer können wir keinen Code senden. Möglich sind Handynummern aus Deutschland, Österreich und der Schweiz.',
+    nummer: 'An diese Nummer können wir keinen Code senden. Möglich sind Handynummern aus Deutschland, Österreich und der Schweiz. Bist du gerade im Ausland? Dann melde dich kurz direkt bei Chris.',
     zu_oft: 'Zu viele Versuche. Bitte warte 10 Minuten und versuch es dann noch einmal.',
     code_falsch: 'Der Code stimmt nicht. Bitte prüf die SMS und gib ihn noch einmal ein.',
     code_abgelaufen: 'Der Code ist nicht mehr gültig. Bitte fordere einen neuen an.',
@@ -295,7 +295,7 @@
   function codeSenden() {
     if (laeuft) return;
     laeuft = true; btn.disabled = true; btn.textContent = 'Code wird gesendet …'; melde('');
-    sende('training-code-senden', { telefon: daten.telefon, einwilligung: true, website: daten.website }).then(function (a) {
+    sende('training-code-senden', daten).then(function (a) {
       if (!a.ok) { melde(TEXT[a.grund] || TECHNIK, 'err'); return; }
       naechsterCode = Date.now() + 30000;
       $('tf-code-hint').textContent = 'Wir haben einen 6-stelligen Code an ' + daten.telefon + ' geschickt. Er gilt 10 Minuten.';

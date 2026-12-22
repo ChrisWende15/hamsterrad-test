@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dein persönlicher Geschenk-Link | Chris Wende</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../assets/img/logo-chris-wende.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body { font-variant-numeric: lining-nums; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+    .card { background: var(--white); color: var(--ink); border-radius: var(--radius); padding: 28px; box-shadow: 0 18px 50px rgba(0,0,0,.12); }
+    .top { display:flex; gap: 18px; align-items:center; margin-bottom: 1.4rem; }
+    .top img { width: 84px; height:auto; border-radius: 3px; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+    h1 { font-size: 1.6rem; margin: 0 0 .3rem; text-wrap: balance; }
+    .sub { color: var(--ink-soft); margin: 0; }
+    label { display:block; font-weight:600; font-size:.9rem; margin: 0 0 .35rem; }
+    input, textarea { width:100%; box-sizing:border-box; padding: 12px 14px; border: 1px solid #cfd6d4; border-radius: 10px; font: inherit; font-size: 1rem; margin-bottom: 14px; color: var(--ink); background:#fff; }
+    textarea { min-height: 150px; resize: vertical; }
+    .link { font-weight: 700; word-break: break-all; margin: -4px 0 14px; }
+    .btns { display:flex; gap: 10px; flex-wrap: wrap; }
+    .btns a, .btns button { flex: 1 1 200px; text-align:center; border:0; cursor:pointer; font: inherit; font-weight: 700; padding: 14px 18px; border-radius: 10px; text-decoration:none; }
+    .wa { background: #1f9d55; color: #fff; }
+    .cp { background: var(--accent); color: #fff; }
+    .hint { font-size: .86rem; color: var(--ink-soft); margin-top: 1.2rem; line-height: 1.5; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="card">
+    <div class="top">
+      <img src="../assets/img/buchcover.png" alt="Das High Performer Handbuch" width="437" height="635">
+      <div>
+        <h1>Verschenke das High Performer Handbuch</h1>
+        <p class="sub">Die Person bekommt das Buch kostenfrei per Post und trägt ihre Adresse selbst ein.</p>
+      </div>
+    </div>
+    <label for="name">Dein Name</label>
+    <input id="name" type="text" placeholder="z. B. Max Mustermann" autocomplete="name">
+    <label>Dein persönlicher Link</label>
+    <p class="link" id="link"></p>
+    <label for="text">Nachricht zum Weiterleiten (kannst du anpassen)</label>
+    <textarea id="text"></textarea>
+    <div class="btns">
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Per WhatsApp schicken</a>
+      <button class="cp" id="cp" type="button">Text kopieren</button>
+    </div>
+    <p class="hint">Bitte nur an Menschen schicken, bei denen du sicher bist, dass sie sich über die Nachricht freuen. Für jede erfolgreiche Empfehlung gibt es deine Prämie – alle Bedingungen findest du auf <a href="https://www.chris-wende.com/empfehlung/">chris-wende.com/empfehlung</a>.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var name = $('name'), text = $('text'), bearbeitet = false;
+  name.value = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 80);
+  function link() {
+    var n = name.value.trim();
+    return 'https://test.chris-wende.com/geschenk/' + (n ? '?von=' + encodeURIComponent(n) : '');
+  }
+  function update() {
+    var url = link();
+    $('link').textContent = url;
+    if (!bearbeitet) {
+      text.value = 'Hi, ich arbeite mit Chris Wende zusammen. Er hilft Unternehmern, raus aus dem Hamsterrad zu kommen und wieder mehr Zeit zu haben. '
+        + 'Ich schenke dir sein Buch „Das High Performer Handbuch“ – du musst nur noch deine Adresse eintragen: ' + url
+        + '\n\nOffen gesagt: Falls daraus mal eine Zusammenarbeit wird, bekomme ich eine Prämie.';
+    }
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text.value);
+  }
+  name.addEventListener('input', update);
+  text.addEventListener('input', function () { bearbeitet = true; $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text.value); });
+  $('cp').addEventListener('click', function () {
+    var b = this;
+    function ok() { b.textContent = 'Kopiert ✓'; setTimeout(function () { b.textContent = 'Text kopieren'; }, 2000); }
+    if (navigator.clipboard) navigator.clipboard.writeText(text.value).then(ok, function () { text.select(); document.execCommand('copy'); ok(); });
+    else { text.select(); document.execCommand('copy'); ok(); }
+  });
+  update();
+})();
+</script>
+</body>
+</html>

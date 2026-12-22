@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ein Geschenk für dich: Das High Performer Handbuch | Chris Wende</title>
+  <meta name="description" content="Du wurdest empfohlen: Das High Performer Handbuch von Chris Wende kostenfrei per Post.">
+  <meta property="og:title" content="Ein Geschenk für dich: Das High Performer Handbuch">
+  <meta property="og:description" content="Jemand, der mit Chris Wende arbeitet, hat an dich gedacht. Das Buch kommt kostenfrei per Post.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://test.chris-wende.com/geschenk/">
+  <meta property="og:image" content="https://test.chris-wende.com/geschenk/assets/img/buchcover.png">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/img/logo-chris-wende.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+    .eyebrow { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.14em;
+      text-transform:uppercase; color:#f4b09a; margin-bottom:1rem; }
+    .hero.gift { background: linear-gradient(140deg, #060808 0%, #0b1a1e 55%, #123239 100%); }
+    .hero.gift .hero-inner { grid-template-columns: 1.1fr 1fr; align-items: start; }
+    .hero.gift h1 { text-wrap: balance; }
+    .von { font-size: 1.05rem; margin: 0 0 1.2rem; opacity: .9; }
+    .von b { color: var(--accent); }
+    .book { display:flex; gap: 22px; align-items:center; margin-top: 1.6rem; }
+    .book img { width: 150px; height: auto; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.55); transform: rotate(-3deg); }
+    .hero-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+    .hero-facts li { padding-left: 1.6rem; position: relative; }
+    .hero-facts li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+
+    .lead-form { background: var(--white); color: var(--ink); border-radius: var(--radius); padding: 28px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.45); scroll-margin-top: 96px; }
+    .lead-form h2 { font-size: 1.35rem; margin: 0 0 .3rem; color: var(--ink); }
+    .lead-form .form-sub { font-size: .92rem; color: var(--ink-soft); margin: 0 0 1.1rem; }
+    .lead-form .row { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .lead-form label { display:block; font-size:.88rem; font-weight:600; margin: 0 0 .35rem; color: var(--ink); }
+    .lead-form input[type=text], .lead-form input[type=email], .lead-form input[type=tel] {
+      width:100%; box-sizing:border-box; padding: 12px 14px; border: 1px solid #cfd6d4; border-radius: 10px;
+      font: inherit; font-size: 1rem; margin-bottom: 14px; background:#fff; color: var(--ink); }
+    .lead-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .lead-form .consent { display:flex; gap:10px; align-items:flex-start; font-size:.85rem; color: var(--ink-soft); margin: 4px 0 14px; font-weight: 400; }
+    .lead-form .consent input { margin-top: 3px; }
+    .lead-form .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .lead-form button { border:0; cursor:pointer; font-family:inherit; width:100%; }
+    .form-msg { margin-top: 14px; font-size: .95rem; }
+    .form-msg.ok { color: #1d7a4f; font-weight:600; }
+    .form-msg.err { color: #b3261e; }
+    #gf-telwrap[hidden] { display:none; }
+    @media (max-width: 900px) {
+      .hero.gift .hero-inner, .lead-form .row { grid-template-columns: 1fr; }
+      .lead-form .row { gap: 0; }
+      .book img { width: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <img src="assets/img/logo-chris-wende.png" alt="Chris Wende" width="46" height="48">
+      <span class="brand-text">Chris Wende<small>Wende High Performance Consulting GmbH</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a class="btn btn-small" href="#geschenkForm">Buch anfordern</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero gift">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="eyebrow">Ein Geschenk für dich</span>
+        <h1>Das <span class="underline">High Performer Handbuch</span> – kostenfrei per Post.</h1>
+        <p class="von" id="vonText">Jemand, der mit Chris Wende arbeitet, hat an dich gedacht.</p>
+        <div class="book">
+          <img src="assets/img/buchcover.png" alt="Buchcover: Das High Performer Handbuch für Selbstständige und Unternehmer" width="437" height="635">
+          <ul class="hero-facts">
+            <li>6 bewährte Schritte zu mehr Zeit, Energie und Geschäftserfolg</li>
+            <li>Für Selbstständige und Unternehmer</li>
+            <li>Gedruckt, kostenfrei, Versand innerhalb Deutschlands</li>
+            <li>Kein Abo, keine Zahlungsdaten</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="lead-form" id="geschenkForm" novalidate>
+        <h2>Wohin dürfen wir dein Buch schicken?</h2>
+        <p class="form-sub">Eintragen – das Buch geht in den nächsten Tagen raus.</p>
+        <div class="row">
+          <div><label for="gf-vorname">Vorname *</label><input id="gf-vorname" name="vorname" type="text" autocomplete="given-name" required></div>
+          <div><label for="gf-nachname">Nachname *</label><input id="gf-nachname" name="nachname" type="text" autocomplete="family-name" required></div>
+        </div>
+        <label for="gf-firma">Unternehmen (optional)</label>
+        <input id="gf-firma" name="firma" type="text" autocomplete="organization">
+        <label for="gf-strasse">Straße und Hausnummer *</label>
+        <input id="gf-strasse" name="strasse" type="text" autocomplete="street-address" required>
+        <label for="gf-plzort">PLZ und Ort *</label>
+        <input id="gf-plzort" name="plz_ort" type="text" placeholder="z. B. 04109 Leipzig" required>
+        <label for="gf-email">E-Mail-Adresse *</label>
+        <input id="gf-email" name="email" type="email" autocomplete="email" required>
+        <label for="gf-von">Wer hat dich empfohlen?</label>
+        <input id="gf-von" name="empfohlen_von" type="text" placeholder="Name (optional)">
+        <div class="hp" aria-hidden="true"><label for="gf-website">Website</label><input id="gf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input id="gf-gespraech" name="gespraech" type="checkbox">
+          <span>Ich möchte zusätzlich ein kostenfreies Kennenlern-Gespräch (ca. 15 Minuten) und bin einverstanden, dass Chris Wende oder sein Team mich dafür anruft.</span></label>
+        <div id="gf-telwrap" hidden>
+          <label for="gf-telefon">Telefonnummer *</label>
+          <input id="gf-telefon" name="telefon" type="tel" autocomplete="tel" placeholder="z. B. 0151 …">
+        </div>
+        <label class="consent"><input id="gf-einwilligung" name="einwilligung" type="checkbox" required>
+          <span>Ich möchte das Buch erhalten und bin einverstanden, dass die Wende High Performance Consulting GmbH meine Angaben für den Versand speichert und mich per E-Mail zum Buch kontaktiert. Widerruf jederzeit möglich. Mehr in der <a href="https://www.chris-wende.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
+        <button class="btn btn-big" type="submit" id="gf-submit">Buch kostenfrei anfordern</button>
+        <p class="form-msg" id="gf-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container about-inner">
+      <div class="about-img">
+        <img src="assets/img/chris-portrait.webp" alt="Chris Wende" loading="lazy">
+      </div>
+      <div class="about-text">
+        <h2>Wer dahinter steht</h2>
+        <p>Ich bin Chris Wende. Seit 2018 habe ich über 500 Unternehmer, Selbstständige und Teams beraten: zu Struktur, Delegation und Prozessen.</p>
+        <p>Im Handbuch steht, womit ich in der Beratung arbeite – kompakt, zum direkten Umsetzen. Viel Freude beim Lesen!</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>Wende High Performance Consulting GmbH</strong><br>
+      Markgrafenstraße 2 · 04109 Leipzig
+    </div>
+    <nav aria-label="Rechtliches">
+      <a href="https://www.chris-wende.com">chris-wende.com</a>
+      <a href="https://www.chris-wende.com/impressum/">Impressum</a>
+      <a href="https://www.chris-wende.com/datenschutz/">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('geschenkForm'), msg = $('gf-msg'), btn = $('gf-submit');
+
+  /* Persönlicher Empfehlungslink: ?von=Vorname%20Nachname */
+  var von = (new URLSearchParams(location.search).get('von') || '').trim().slice(0, 80);
+  if (von) {
+    $('gf-von').value = von;
+    var t = $('vonText'); t.textContent = '';
+    t.appendChild(document.createTextNode('Empfohlen von '));
+    var b = document.createElement('b'); b.textContent = von; t.appendChild(b);
+    t.appendChild(document.createTextNode(' – mit besten Grüßen von Chris Wende.'));
+  }
+
+  $('gf-gespraech').addEventListener('change', function () {
+    $('gf-telwrap').hidden = !this.checked;
+    if (this.checked) $('gf-telefon').focus();
+  });
+
+  function melde(text, art) { msg.className = 'form-msg' + (art ? ' ' + art : ''); msg.textContent = text; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    var d = {};
+    ['vorname','nachname','firma','strasse','plz_ort','email','telefon','empfohlen_von','website'].forEach(function (k) { d[k] = form.elements[k].value.trim(); });
+    d.gespraech = form.elements.gespraech.checked;
+    d.einwilligung = form.elements.einwilligung.checked;
+    if (!d.vorname || !d.nachname || !d.strasse) { melde('Bitte Vorname, Nachname und Straße angeben.', 'err'); return; }
+    if (!/\d{4,5}\s+\S/.test(d.plz_ort)) { melde('Bitte PLZ und Ort angeben, z. B. 04109 Leipzig.', 'err'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { melde('Bitte eine gültige E-Mail-Adresse angeben.', 'err'); return; }
+    if (d.gespraech && d.telefon.replace(/\D/g, '').length < 7) { melde('Für das Gespräch brauchen wir deine Telefonnummer.', 'err'); return; }
+    if (!d.gespraech) d.telefon = '';
+    if (!d.einwilligung) { melde('Bitte bestätige noch die Einwilligung.', 'err'); return; }
+    btn.disabled = true; btn.textContent = 'Wird gesendet …'; melde('');
+    fetch('https://chris-wende.app.n8n.cloud/webhook/buchgeschenk', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d)
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function () {
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'event/buchgeschenk', event: true });
+        var name = d.vorname; form.reset(); $('gf-telwrap').hidden = true; if (von) $('gf-von').value = von;
+        btn.textContent = 'Angefordert ✓';
+        melde('Danke, ' + name + '! Dein Handbuch geht in den nächsten Tagen per Post an dich raus.', 'ok');
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Buch kostenfrei anfordern';
+        melde('Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib an info@chris-wende.com.', 'err');
+      });
+  });
+})();
+</script>
+<script data-goatcounter="https://wende-test.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
